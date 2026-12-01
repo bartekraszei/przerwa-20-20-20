@@ -8,9 +8,9 @@
 <body class="popup">
   <header class="popup-head">
     <img src="icons/icon-32.png" alt="" width="24" height="24">
-    <h1>Przerwa 20-20-20</h1>
-    <label class="switch" title="Włącz lub wyłącz przypomnienia">
-      <input type="checkbox" id="enabled" aria-label="Przypomnienia włączone">
+    <h1 data-i18n="appName"></h1>
+    <label class="switch" data-i18n-attr="title:toggleTitle">
+      <input type="checkbox" id="enabled" data-i18n-attr="aria-label:toggleAria">
       <span aria-hidden="true"></span>
     </label>
   </header>
@@ -19,48 +19,49 @@
 
   <section class="timers">
     <div class="timer" id="timer-eye">
-      <span class="timer-label">Oczy</span>
+      <span class="timer-label" data-i18n="timerEye"></span>
       <strong class="timer-value" id="eye-left">–</strong>
-      <button type="button" data-break="eye">Przerwa teraz</button>
+      <button type="button" data-break="eye" data-i18n="breakNow"></button>
     </div>
     <div class="timer" id="timer-move">
-      <span class="timer-label">Ruch</span>
+      <span class="timer-label" data-i18n="timerMove"></span>
       <strong class="timer-value" id="move-left">–</strong>
-      <button type="button" data-break="move">Przerwa teraz</button>
+      <button type="button" data-break="move" data-i18n="breakNow"></button>
     </div>
   </section>
 
   <section class="pause-row">
-    <label for="pause">Wstrzymaj</label>
+    <label for="pause" data-i18n="pause"></label>
     <select id="pause">
       <option value="">—</option>
-      <option value="30">na 30 min</option>
-      <option value="60">na 1 godz.</option>
-      <option value="120">na 2 godz.</option>
-      <option value="tomorrow">do jutra</option>
+      <option value="30" data-i18n="pause30"></option>
+      <option value="60" data-i18n="pause60"></option>
+      <option value="120" data-i18n="pause120"></option>
+      <option value="tomorrow" data-i18n="pauseTomorrow"></option>
     </select>
-    <button type="button" id="resume" hidden>Wznów</button>
+    <button type="button" id="resume" data-i18n="resume" hidden></button>
   </section>
 
   <section class="today">
-    <h2>Dziś</h2>
+    <h2 data-i18n="today"></h2>
     <dl>
-      <dt>Czas aktywnej pracy</dt><dd id="active">–</dd>
-      <dt>Przerwy dla oczu</dt><dd id="eye-stats">–</dd>
-      <dt>Przerwy ruchowe</dt><dd id="move-stats">–</dd>
+      <dt data-i18n="activeTime"></dt><dd id="active">–</dd>
+      <dt data-i18n="eyeBreaks"></dt><dd id="eye-stats">–</dd>
+      <dt data-i18n="moveBreaks"></dt><dd id="move-stats">–</dd>
     </dl>
     <div class="week" id="week" role="img"></div>
   </section>
 
   <footer class="popup-foot">
     <nav>
-      <a href="#" data-page="options.html">Ustawienia</a>
-      <a href="#" data-page="options.html#stanowisko">Jak ustawić stanowisko</a>
+      <a href="#" data-page="options.html" data-i18n="settingsLink"></a>
+      <a href="#" data-page="options.html#stanowisko" data-i18n="setupLink"></a>
     </nav>
-    <p class="source">Wskazówki: <a id="clinic-link" target="_blank" rel="noopener">Centrum Medyczne Przy Raszei</a></p>
+    <p class="source"><span data-i18n="tipsBy"></span> <a id="clinic-link" target="_blank" rel="noopener" data-i18n="clinicName"></a></p>
   </footer>
 
   <script src="common.js"></script>
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

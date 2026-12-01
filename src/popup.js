@@ -6,6 +6,8 @@ let status = null;
 async function load() {
   status = await api.runtime.sendMessage({ cmd: 'status' });
   status.loadedAt = Date.now();
+  setLang(status.settings);
+  applyI18n();
   render();
 }
 
@@ -22,20 +24,20 @@ function render() {
   document.querySelector('label[for="pause"]').hidden = paused || !s.enabled;
 
   let msg;
-  if (!s.enabled) msg = 'Przypomnienia są wyłączone.';
-  else if (paused) msg = `Wstrzymane do ${formatClock(st.pausedUntil)}.`;
-  else if (!status.inWorkHours) msg = `Poza godzinami pracy (${s.workStart}–${s.workEnd}).`;
-  else if (status.idle !== 'active') msg = 'Nie ma Cię przy komputerze – liczniki ruszą po powrocie.';
-  else msg = 'Przypomnienia działają.';
+  if (!s.enabled) msg = t('statusDisabled');
+  else if (paused) msg = t('statusPaused', { time: formatClock(st.pausedUntil) });
+  else if (!status.inWorkHours) msg = t('statusOutside', { start: s.workStart, end: s.workEnd });
+  else if (status.idle !== 'active') msg = t('statusAway');
+  else msg = t('statusRunning');
   $('status').textContent = msg;
 
   const active = s.enabled && !paused && status.inWorkHours;
-  $('eye-left').textContent = !s.eyeEnabled ? 'wył.' : active ? formatCountdown(st.nextEye - now) : '–';
-  $('move-left').textContent = !s.moveEnabled ? 'wył.' : active ? formatCountdown(st.nextMove - now) : '–';
+  $('eye-left').textContent = !s.eyeEnabled ? t('off') : active ? formatCountdown(st.nextEye - now) : '–';
+  $('move-left').textContent = !s.moveEnabled ? t('off') : active ? formatCountdown(st.nextMove - now) : '–';
 
-  $('active').textContent = formatDuration(today.activeMin) + (s.childMode ? ` / limit ${formatDuration(s.childLimit)}` : '');
-  $('eye-stats').textContent = `${today.eyeDone} wykonane · ${today.eyeSkipped} pominięte`;
-  $('move-stats').textContent = `${today.moveDone} wykonane · ${today.moveSkipped} pominięte`;
+  $('active').textContent = formatDuration(today.activeMin) + (s.childMode ? t('limitSuffix', { limit: formatDuration(s.childLimit) }) : '');
+  $('eye-stats').textContent = t('statsLine', { done: today.eyeDone, skipped: today.eyeSkipped });
+  $('move-stats').textContent = t('statsLine', { done: today.moveDone, skipped: today.moveSkipped });
 }
 
 function renderWeek() {
@@ -45,7 +47,7 @@ function renderWeek() {
   const max = Math.max(60, ...days.map((d) => d.activeMin));
   const label = [];
   for (const d of days) {
-    const name = d.date.toLocaleDateString('pl-PL', { weekday: 'short' });
+    const name = d.date.toLocaleDateString(t('locale'), { weekday: 'short' });
     const col = document.createElement('div');
     col.className = 'week-col';
     const bar = document.createElement('span');
@@ -58,7 +60,7 @@ function renderWeek() {
     week.append(col);
     label.push(`${name} ${formatDuration(d.activeMin)}`);
   }
-  week.setAttribute('aria-label', `Czas aktywnej pracy w ostatnich 7 dniach: ${label.join(', ')}`);
+  week.setAttribute('aria-label', t('weekAria', { list: label.join(', ') }));
 }
 
 $('enabled').addEventListener('change', async (e) => {

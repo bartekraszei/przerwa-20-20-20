@@ -10,18 +10,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 BASE = {
     "manifest_version": 3,
-    "name": "Przerwa 20-20-20 – oczy i kręgosłup",
-    "short_name": "Przerwa 20-20-20",
+    "name": "__MSG_extName__",
+    "short_name": "__MSG_extShortName__",
+    "default_locale": "en",
     "version": VERSION,
-    "description": "Przypomnienia 20-20-20 dla oczu i przerwy ruchowe z ćwiczeniami przy pracy z komputerem. Bez śledzenia, dane tylko lokalnie.",
+    "description": "__MSG_extDescription__",
     "homepage_url": "https://przyraszei.pl/",
     "icons": {str(s): f"icons/icon-{s}.png" for s in (16, 32, 48, 128)},
     "action": {
-        "default_title": "Przerwa 20-20-20",
+        "default_title": "__MSG_extShortName__",
         "default_popup": "popup.html",
         "default_icon": {str(s): f"icons/icon-{s}.png" for s in (16, 32, 48)},
     },
@@ -36,7 +37,7 @@ def manifest(target: str) -> dict:
         m["background"] = {"service_worker": "background.js"}
         m["minimum_chrome_version"] = "116"
     else:
-        m["background"] = {"scripts": ["common.js", "background.js"]}
+        m["background"] = {"scripts": ["common.js", "i18n.js", "background.js"]}
         m["browser_specific_settings"] = {
             "gecko": {
                 "id": "przerwa-20-20-20@przyraszei.pl",

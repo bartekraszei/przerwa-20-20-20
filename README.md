@@ -1,8 +1,8 @@
-# Przerwa 20-20-20 – eye and posture breaks
+# 20-20-20 Break (Przerwa 20-20-20) – eye and posture breaks
 
 A browser extension (Manifest V3) that reminds you to rest your eyes and move while working at a computer. One codebase runs on **Chrome, Edge, Opera, Brave, Vivaldi and Firefox**.
 
-Health content prepared by **[Centrum Medyczne Przy Raszei](https://przyraszei.pl/)**, a private medical centre in Poznań, Poland. The interface is in Polish.
+Health content prepared by **[Centrum Medyczne Przy Raszei](https://przyraszei.pl/)**, a private medical centre in Poznań, Poland. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
 
 Runs 100% locally: no network requests, no accounts, no analytics, no remote code.
 
@@ -65,6 +65,8 @@ python tools/make_icons.py   # regenerate icons (needs Pillow)
 ```
 src/
   common.js       settings, links, shared helpers
+  i18n.js         English and Polish strings (UI, exercises, guide)
+  _locales/       extension name and description per language
   background.js   break scheduling, idle detection, statistics, badge
   popup.*         toolbar popup
   break.*         break window (countdown, exercises, tips)
@@ -89,7 +91,7 @@ The extension is for educational purposes only and is not a substitute for medic
 
 ## Po polsku
 
-**Przerwa 20-20-20** to bezpłatna wtyczka do przeglądarki, która przypomina o przerwach przy pracy z komputerem. Co 20 minut przez 20 sekund patrzysz w dal (co najmniej 6 m). Mniej więcej co godzinę dostajesz 2-minutowy zestaw ćwiczeń na kark, plecy i nadgarstki. Wtyczka ma też tryb dziecka z dziennym limitem czasu przed ekranem, poradnik ustawienia stanowiska pracy i sekcję „Kiedy iść do lekarza”. Nie wysyła żadnych danych.
+**Przerwa 20-20-20** (po angielsku *20-20-20 Break*) to bezpłatna wtyczka do przeglądarki, która przypomina o przerwach przy pracy z komputerem. Co 20 minut przez 20 sekund patrzysz w dal (co najmniej 6 m). Mniej więcej co godzinę dostajesz 2-minutowy zestaw ćwiczeń na kark, plecy i nadgarstki. Wtyczka ma też tryb dziecka z dziennym limitem czasu przed ekranem, poradnik ustawienia stanowiska pracy i sekcję „Kiedy iść do lekarza”. Nie wysyła żadnych danych. Interfejs jest po polsku i po angielsku: wtyczka dobiera język przeglądarki, a w ustawieniach można go zmienić.
 
 Treści przygotowało [Centrum Medyczne Przy Raszei](https://przyraszei.pl/) w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą:
 

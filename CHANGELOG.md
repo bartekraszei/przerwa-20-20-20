@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 The version here matches `VERSION` in `tools/build.py`. Keep them in sync with every release.
 
+## [1.1.0] – 2026-12-01
+
+### Added
+- English interface (UI, notifications, exercises, tips, workstation guide, "when to see a doctor").
+- Language setting: automatic (browser language), Polish or English. Store name and description are localised via `_locales` (default: English).
+- Link to all clinic profiles in the sources section.
+
+### Changed
+- Strings moved to `src/i18n.js`; UTM parameters are added only to links pointing to przyraszei.pl.
+
 ## [1.0.0] – 2026-12-01
 
 ### Added

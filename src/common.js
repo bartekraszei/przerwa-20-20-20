@@ -6,6 +6,7 @@
 const api = globalThis.browser ?? globalThis.chrome;
 
 const DEFAULTS = Object.freeze({
+  language: 'auto', // 'auto' | 'pl' | 'en'
   enabled: true,
   eyeEnabled: true,
   eyeInterval: 20, // min – co ile przerwa dla oczu
@@ -41,10 +42,12 @@ const LINKS = Object.freeze({
   ortopedia: 'https://przyraszei.pl/poradnie/ortopedia-poznan/',
   fizjoterapeuta: 'https://przyraszei.pl/lekarz-specjalizacja/fizjoterapeuta-poznan/',
   neurologia: 'https://przyraszei.pl/poradnie/neurologia-poznan/',
+  profiles: 'https://melioo.com/przy-raszei',
 });
 
 function utm(url, content) {
   const u = new URL(url);
+  if (u.hostname !== 'przyraszei.pl') return url; // UTM tylko dla strony kliniki
   u.searchParams.set('utm_source', 'przerwa-20-20-20');
   u.searchParams.set('utm_medium', 'browser-extension');
   if (content) u.searchParams.set('utm_content', content);
@@ -66,6 +69,7 @@ function sanitizeSettings(raw) {
     s[key] = Boolean(s[key]);
   }
   if (!['window', 'notification'].includes(s.breakMode)) s.breakMode = DEFAULTS.breakMode;
+  if (!['auto', 'pl', 'en'].includes(s.language)) s.language = DEFAULTS.language;
   if (!TIME_RE.test(s.workStart)) s.workStart = DEFAULTS.workStart;
   if (!TIME_RE.test(s.workEnd)) s.workEnd = DEFAULTS.workEnd;
   s.workDays = Array.isArray(s.workDays)
@@ -130,10 +134,12 @@ function inWorkHours(s, now = new Date()) {
 
 function formatDuration(min) {
   const m = Math.max(0, Math.round(min));
-  if (m < 60) return `${m} min`;
+  const unitM = typeof t === 'function' ? t('min') : 'min';
+  const unitH = typeof t === 'function' ? t('hours') : 'h';
+  if (m < 60) return `${m} ${unitM}`;
   const h = Math.floor(m / 60);
   const r = m % 60;
-  return r ? `${h} godz. ${r} min` : `${h} godz.`;
+  return r ? `${h} ${unitH} ${r} ${unitM}` : `${h} ${unitH}`;
 }
 
 function formatCountdown(ms) {
@@ -144,5 +150,5 @@ function formatCountdown(ms) {
 }
 
 function formatClock(ts) {
-  return new Date(ts).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+  return new Date(ts).toLocaleTimeString(typeof t === 'function' ? t('locale') : 'pl-PL', { hour: '2-digit', minute: '2-digit' });
 }

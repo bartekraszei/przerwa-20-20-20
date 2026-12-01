@@ -1,7 +1,10 @@
 'use strict';
 
 // Chrome/Edge/Opera: service worker (importScripts). Firefox: event page z listą skryptów w manifeście.
-if (typeof DEFAULTS === 'undefined' && typeof importScripts === 'function') importScripts('common.js');
+if (typeof importScripts === 'function') {
+  if (typeof DEFAULTS === 'undefined') importScripts('common.js');
+  if (typeof STRINGS === 'undefined') importScripts('i18n.js');
+}
 
 const IDLE_DETECTION_S = 60; // po ilu sekundach bez klawiatury/myszy uznajemy bezczynność
 const AWAY_RESET_MS = 5 * 60 * 1000; // nieobecność ≥ 5 min = odpoczynek, liczniki od nowa
@@ -156,19 +159,16 @@ async function closePending(st, countAsSkipped) {
 }
 
 async function notifyBreak(type, s) {
+  setLang(s);
   const child = s.childMode;
   const texts = {
     eye: {
-      title: child ? 'Czas na przerwę dla oczu!' : 'Przerwa dla oczu – 20 sekund',
-      message: child
-        ? 'Popatrz przez okno na coś daleko – drzewo, dom albo chmurę – i policz do 20.'
-        : `Spójrz na coś oddalonego o co najmniej 6 metrów przez ${s.eyeDuration} s i kilka razy mrugnij.`,
+      title: t(child ? 'notifEyeTitleChild' : 'notifEyeTitle'),
+      message: child ? t('notifEyeMsgChild') : t('notifEyeMsg', { n: s.eyeDuration }),
     },
     move: {
-      title: child ? 'Czas się poruszać!' : 'Przerwa ruchowa',
-      message: child
-        ? 'Wstań, przeciągnij się i zrób 10 podskoków albo przysiadów.'
-        : `Wstań od biurka na ${Math.round(s.moveDuration / 60)} min. Kliknij, aby zobaczyć ćwiczenia.`,
+      title: t(child ? 'notifMoveTitleChild' : 'notifMoveTitle'),
+      message: child ? t('notifMoveMsgChild') : t('notifMoveMsg', { n: Math.round(s.moveDuration / 60) }),
     },
   }[type];
   await api.notifications.create(`break-${type}`, {
@@ -192,11 +192,12 @@ async function onTick() {
       const day = await bumpStat('activeMin');
       if (s.childMode && day.activeMin >= s.childLimit && now - st.limitNotifiedAt >= LIMIT_REPEAT_MS) {
         await setState({ limitNotifiedAt: now });
+        setLang(s);
         await api.notifications.create('limit', {
           type: 'basic',
           iconUrl: api.runtime.getURL('icons/icon-128.png'),
-          title: 'Dzisiejszy limit czasu przed ekranem minął',
-          message: `Przy komputerze już ${formatDuration(day.activeMin)} (limit: ${formatDuration(s.childLimit)}). Czas na zabawę z dala od ekranu!`,
+          title: t('notifLimitTitle'),
+          message: t('notifLimitMsg', { used: formatDuration(day.activeMin), limit: formatDuration(s.childLimit) }),
         });
       }
     }
@@ -214,22 +215,23 @@ async function updateBadge(s, st) {
   s = s || (await getSettings());
   st = st || (await getState());
   const now = Date.now();
+  setLang(s);
   let text = '';
-  let title = 'Przerwa 20-20-20';
+  let title = t('appName');
 
   if (!s.enabled) {
-    title += ' – wyłączona';
+    title += ` – ${t('badgeOff')}`;
   } else if (st.pausedUntil > now) {
     text = '||';
-    title += ` – wstrzymana do ${formatClock(st.pausedUntil)}`;
+    title += ` – ${t('badgePaused', { time: formatClock(st.pausedUntil) })}`;
   } else if (!inWorkHours(s, new Date(now))) {
-    title += ' – poza godzinami pracy';
+    title += ` – ${t('badgeOutside')}`;
   } else {
     const next = s.eyeEnabled ? st.nextEye : s.moveEnabled ? st.nextMove : 0;
     if (next) {
       const min = Math.max(0, Math.ceil((next - now) / 60000));
       text = `${min}m`;
-      title += ` – ${s.eyeEnabled ? 'przerwa dla oczu' : 'przerwa ruchowa'} za ${min} min`;
+      title += ` – ${t(s.eyeEnabled ? 'badgeEye' : 'badgeMove', { n: min })}`;
     }
   }
   await api.action.setBadgeText({ text: s.showBadge ? text : '' });
@@ -335,6 +337,7 @@ api.storage.onChanged.addListener(async (changes, area) => {
   const before = sanitizeSettings(changes.settings.oldValue);
   const after = sanitizeSettings(changes.settings.newValue);
   const timingChanged = ['enabled', 'eyeEnabled', 'eyeInterval', 'moveEnabled', 'moveInterval'].some((k) => before[k] !== after[k]);
+  // zmiana języka odświeża też podpis ikony (updateBadge)
   if (timingChanged) await resetTimers('both');
   else await updateBadge(after);
 });

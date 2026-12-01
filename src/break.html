@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Przerwa</title>
+  <title>20-20-20</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="break-page">
   <main class="break">
-    <p class="kicker" id="kicker">Przerwa dla oczu</p>
-    <h1 id="title">Spójrz w dal</h1>
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
 
     <div class="ring" aria-hidden="true">
       <svg viewBox="0 0 120 120">
@@ -21,9 +21,9 @@
     <p class="sr-only" id="count-live" aria-live="polite"></p>
 
     <div class="actions">
-      <button type="button" id="done" class="primary" hidden>Gotowe</button>
-      <button type="button" id="snooze">Za 5 minut</button>
-      <button type="button" id="skip" class="ghost">Pomiń</button>
+      <button type="button" id="done" class="primary" data-i18n="done" hidden></button>
+      <button type="button" id="snooze" data-i18n="snooze"></button>
+      <button type="button" id="skip" class="ghost" data-i18n="skip"></button>
     </div>
 
     <section id="content" class="break-content"></section>
@@ -31,6 +31,7 @@
   <footer class="source" id="source"></footer>
 
   <script src="common.js"></script>
+  <script src="i18n.js"></script>
   <script src="break.js"></script>
 </body>
 </html>
