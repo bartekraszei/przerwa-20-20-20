@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Przerwa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="break-page">
+  <main class="break">
+    <p class="kicker" id="kicker">Przerwa dla oczu</p>
+    <h1 id="title">Spójrz w dal</h1>
+
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+        <circle class="ring-progress" id="ring" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="ring-count" id="count">20</div>
+    </div>
+    <p class="sr-only" id="count-live" aria-live="polite"></p>
+
+    <div class="actions">
+      <button type="button" id="done" class="primary" hidden>Gotowe</button>
+      <button type="button" id="snooze">Za 5 minut</button>
+      <button type="button" id="skip" class="ghost">Pomiń</button>
+    </div>
+
+    <section id="content" class="break-content"></section>
+  </main>
+  <footer class="source" id="source"></footer>
+
+  <script src="common.js"></script>
+  <script src="break.js"></script>
+</body>
+</html>

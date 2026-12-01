@@ -1,0 +1,13 @@
+# Build artifacts (packaged ZIPs are regenerated from source and attached to Releases)
+dist/
+__pycache__/
+
+# Internal notes (store strategy, website copy) – not part of the public repo
+store/OPISY-SKLEPOW.md
+store/STRONA-NARZEDZIA.md
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Przerwa 20-20-20</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header class="popup-head">
+    <img src="icons/icon-32.png" alt="" width="24" height="24">
+    <h1>Przerwa 20-20-20</h1>
+    <label class="switch" title="Włącz lub wyłącz przypomnienia">
+      <input type="checkbox" id="enabled" aria-label="Przypomnienia włączone">
+      <span aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <p class="status" id="status" role="status"></p>
+
+  <section class="timers">
+    <div class="timer" id="timer-eye">
+      <span class="timer-label">Oczy</span>
+      <strong class="timer-value" id="eye-left">–</strong>
+      <button type="button" data-break="eye">Przerwa teraz</button>
+    </div>
+    <div class="timer" id="timer-move">
+      <span class="timer-label">Ruch</span>
+      <strong class="timer-value" id="move-left">–</strong>
+      <button type="button" data-break="move">Przerwa teraz</button>
+    </div>
+  </section>
+
+  <section class="pause-row">
+    <label for="pause">Wstrzymaj</label>
+    <select id="pause">
+      <option value="">—</option>
+      <option value="30">na 30 min</option>
+      <option value="60">na 1 godz.</option>
+      <option value="120">na 2 godz.</option>
+      <option value="tomorrow">do jutra</option>
+    </select>
+    <button type="button" id="resume" hidden>Wznów</button>
+  </section>
+
+  <section class="today">
+    <h2>Dziś</h2>
+    <dl>
+      <dt>Czas aktywnej pracy</dt><dd id="active">–</dd>
+      <dt>Przerwy dla oczu</dt><dd id="eye-stats">–</dd>
+      <dt>Przerwy ruchowe</dt><dd id="move-stats">–</dd>
+    </dl>
+    <div class="week" id="week" role="img"></div>
+  </section>
+
+  <footer class="popup-foot">
+    <nav>
+      <a href="#" data-page="options.html">Ustawienia</a>
+      <a href="#" data-page="options.html#stanowisko">Jak ustawić stanowisko</a>
+    </nav>
+    <p class="source">Wskazówki: <a id="clinic-link" target="_blank" rel="noopener">Centrum Medyczne Przy Raszei</a></p>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

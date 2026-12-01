@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ustawienia – Przerwa 20-20-20</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options-page">
+  <header class="page-head">
+    <img src="icons/icon-48.png" alt="" width="40" height="40">
+    <div>
+      <h1>Przerwa 20-20-20</h1>
+      <p>Przerwy dla oczu i kręgosłupa przy pracy z komputerem</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Spis treści">
+    <a href="#ustawienia">Ustawienia</a>
+    <a href="#stanowisko">Stanowisko pracy</a>
+    <a href="#oczy">Oczy</a>
+    <a href="#ruch">Ruch</a>
+    <a href="#dzieci">Dzieci</a>
+    <a href="#lekarz">Kiedy do lekarza</a>
+    <a href="#prywatnosc">Prywatność</a>
+  </nav>
+
+  <main>
+    <section class="welcome" id="welcome" hidden>
+      <h2>Wtyczka działa</h2>
+      <p>Co <strong>20 minut</strong> przypomnimy Ci, żeby przez <strong>20 sekund</strong> spojrzeć na coś oddalonego o co najmniej <strong>6 metrów</strong> (20 stóp – stąd nazwa). Mniej więcej co godzinę zaproponujemy krótką przerwę ruchową z ćwiczeniami. Gdy odejdziesz od komputera na dłużej niż 5 minut, liczniki zaczną się od nowa, bo to też jest przerwa.</p>
+      <p>Ustawienia poniżej możesz zmienić w każdej chwili. Zmiany zapisują się od razu.</p>
+    </section>
+
+    <section id="ustawienia">
+      <h2>Ustawienia</h2>
+      <form id="form" class="settings">
+        <fieldset>
+          <legend>Przerwa dla oczu</legend>
+          <label class="check"><input type="checkbox" name="eyeEnabled"> Przypominaj o przerwie dla oczu</label>
+          <label>Co ile minut <input type="number" name="eyeInterval" min="10" max="60" step="1"></label>
+          <label>Czas trwania (sekundy) <input type="number" name="eyeDuration" min="20" max="120" step="5"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Przerwa ruchowa</legend>
+          <label class="check"><input type="checkbox" name="moveEnabled"> Przypominaj o przerwie ruchowej</label>
+          <label>Co ile minut <input type="number" name="moveInterval" min="20" max="120" step="5"></label>
+          <label>Czas trwania (sekundy) <input type="number" name="moveDuration" min="60" max="600" step="30"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sposób przypominania</legend>
+          <label class="check"><input type="radio" name="breakMode" value="window"> Okno z odliczaniem i ćwiczeniami</label>
+          <label class="check"><input type="radio" name="breakMode" value="notification"> Tylko powiadomienie systemowe</label>
+          <label class="check"><input type="checkbox" name="sound"> Dźwięk na koniec przerwy</label>
+          <label class="check"><input type="checkbox" name="autoClose"> Zamykaj okno po zakończeniu przerwy</label>
+          <label class="check"><input type="checkbox" name="showBadge"> Pokazuj minuty do przerwy na ikonie</label>
+          <p class="hint">Gdy nie używasz klawiatury ani myszy (np. oglądasz film), zamiast okna pojawi się tylko powiadomienie.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Godziny pracy</legend>
+          <label class="check"><input type="checkbox" name="workHours"> Przypominaj tylko w godzinach pracy</label>
+          <div class="row">
+            <label>Od <input type="time" name="workStart"></label>
+            <label>Do <input type="time" name="workEnd"></label>
+          </div>
+          <div class="days" role="group" aria-label="Dni pracy">
+            <label><input type="checkbox" name="workDays" value="1"> pn</label>
+            <label><input type="checkbox" name="workDays" value="2"> wt</label>
+            <label><input type="checkbox" name="workDays" value="3"> śr</label>
+            <label><input type="checkbox" name="workDays" value="4"> cz</label>
+            <label><input type="checkbox" name="workDays" value="5"> pt</label>
+            <label><input type="checkbox" name="workDays" value="6"> sb</label>
+            <label><input type="checkbox" name="workDays" value="0"> nd</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tryb dziecka</legend>
+          <label class="check"><input type="checkbox" name="childMode"> Włącz tryb dziecka (prostsze komunikaty, dzienny limit czasu)</label>
+          <label>Dzienny limit aktywnego czasu (minuty) <input type="number" name="childLimit" min="15" max="480" step="15"></label>
+          <p class="hint">Czas liczony jest wtedy, gdy przeglądarka jest otwarta, a dziecko używa klawiatury lub myszy. Wynik jest przybliżony: nie obejmuje np. oglądania filmów bez dotykania komputera ani innych urządzeń.</p>
+        </fieldset>
+
+        <p class="saved" id="saved" role="status" aria-live="polite"></p>
+        <button type="button" id="reset" class="ghost">Przywróć ustawienia domyślne</button>
+      </form>
+    </section>
+
+    <article class="guide">
+      <section id="stanowisko">
+        <h2>Jak ustawić stanowisko pracy</h2>
+        <ul>
+          <li><strong>Odległość:</strong> ekran ok. 50–70 cm od oczu, mniej więcej na długość wyciągniętej ręki.</li>
+          <li><strong>Wysokość:</strong> górna krawędź monitora na wysokości oczu lub trochę niżej, tak by patrzeć lekko w dół. Przy laptopie pomaga podstawka oraz osobna klawiatura i mysz.</li>
+          <li><strong>Światło:</strong> okno z boku monitora, nie za nim ani za plecami. Jasność ekranu podobna do jasności pokoju.</li>
+          <li><strong>Krzesło:</strong> stopy płasko na podłodze (albo na podnóżku), kolana mniej więcej na wysokości bioder, plecy oparte, lędźwie podparte.</li>
+          <li><strong>Ręce:</strong> łokcie blisko tułowia, ugięte mniej więcej pod kątem prostym. Nadgarstki proste, nie zgięte w górę na klawiaturze.</li>
+          <li><strong>Tekst:</strong> powiększ czcionkę (Ctrl + plus), zamiast przybliżać się do ekranu.</li>
+        </ul>
+      </section>
+
+      <section id="oczy">
+        <h2>Dlaczego oczy męczą się przy ekranie</h2>
+        <p>Patrząc z bliska, oko cały czas napina mięsień odpowiedzialny za ostrość (akomodację). Do tego przy ekranie mrugamy wyraźnie rzadziej, więc powierzchnia oka szybciej wysycha. Skutkiem bywa pieczenie, uczucie piasku pod powiekami, zamazane widzenie pod koniec dnia i bóle głowy. Mówi się wtedy o <em>cyfrowym zmęczeniu oczu</em> (zespół widzenia komputerowego).</p>
+        <p>Zasada <strong>20-20-20</strong> (co 20 minut, przez 20 sekund, na odległość 20 stóp, czyli ok. 6 m) jest zalecana przez American Academy of Ophthalmology i American Optometric Association jako prosty sposób na zmniejszenie tych objawów. Nie leczy wad wzroku i nie zastąpi badania okulistycznego.</p>
+      </section>
+
+      <section id="ruch">
+        <h2>Dlaczego przerwy ruchowe</h2>
+        <p>Światowa Organizacja Zdrowia (WHO) w wytycznych z 2020 roku zaleca dorosłym ograniczanie czasu spędzanego na siedząco i zastępowanie go aktywnością fizyczną o dowolnej intensywności, bo nawet lekki ruch przynosi korzyści. Wstawanie od biurka co 30–60 minut to powszechne zalecenie ergonomiczne. Krótka przerwa odciąża kręgosłup, poprawia krążenie w nogach i rozluźnia napięte mięśnie karku i barków.</p>
+        <p>Ćwiczenia w przerwach są proste i bezpieczne dla większości osób. Wykonuj je bez bólu. Jeśli masz chorobę kręgosłupa lub stawów albo jesteś po urazie, zapytaj ortopedę lub fizjoterapeutę, które ruchy są dla Ciebie odpowiednie.</p>
+      </section>
+
+      <section id="dzieci">
+        <h2>Dzieci i ekrany</h2>
+        <ul>
+          <li>WHO (2019) zaleca, by dzieci poniżej 2. roku życia nie spędzały czasu przed ekranem, a dzieci w wieku 2–4 lat najwyżej godzinę dziennie (im mniej, tym lepiej).</li>
+          <li>Starsze dzieci i nastolatki też potrzebują ustalonych zasad: przerw, ekranów wyłączonych przed snem i czasu na ruch.</li>
+          <li>Badania wskazują, że codzienne przebywanie na świeżym powietrzu (zalecane ok. 2 godzin) zmniejsza ryzyko rozwoju krótkowzroczności u dzieci.</li>
+          <li>Dziecko mruży oczy, przybliża się do ekranu lub książki, skarży się na bóle głowy? To powód do wizyty u okulisty dziecięcego.</li>
+        </ul>
+      </section>
+
+      <section id="lekarz">
+        <h2>Kiedy iść do lekarza</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Okulista</h3>
+            <ul>
+              <li>zmęczenie oczu, pieczenie lub zamazane widzenie, które nie mijają mimo przerw,</li>
+              <li>częste bóle głowy po pracy przy komputerze,</li>
+              <li>ostatnie badanie wzroku było ponad 2 lata temu.</li>
+            </ul>
+            <p class="urgent"><strong>Pilnie:</strong> nagłe pogorszenie widzenia, ból oka, błyski, „zasłona” lub nagły wysyp mętów w polu widzenia.</p>
+            <p><a data-link="okulistyka" target="_blank" rel="noopener">Poradnia okulistyczna – Przy Raszei</a><br>
+               <a data-link="okulistaDzieciecy" target="_blank" rel="noopener">Okulista dziecięcy – Przy Raszei</a></p>
+          </div>
+          <div class="card">
+            <h3>Ortopeda lub fizjoterapeuta</h3>
+            <ul>
+              <li>ból karku, pleców lub barków, który utrzymuje się dłużej niż kilka tygodni,</li>
+              <li>ból nadgarstka, mrowienie palców (zwłaszcza w nocy),</li>
+              <li>ograniczona ruchomość szyi lub pleców.</li>
+            </ul>
+            <p><a data-link="ortopedia" target="_blank" rel="noopener">Poradnia ortopedyczna – Przy Raszei</a><br>
+               <a data-link="fizjoterapeuta" target="_blank" rel="noopener">Fizjoterapeuta – Przy Raszei</a></p>
+          </div>
+          <div class="card">
+            <h3>Neurolog</h3>
+            <ul>
+              <li>ból pleców lub karku promieniujący do ręki albo nogi,</li>
+              <li>drętwienie lub osłabienie siły w rękach,</li>
+              <li>nawracające, silne bóle głowy.</li>
+            </ul>
+            <p class="urgent"><strong>Pilnie (112):</strong> nagły, bardzo silny ból głowy, zaburzenia mowy, opadnięcie kącika ust, niedowład ręki lub nogi.</p>
+            <p><a data-link="neurologia" target="_blank" rel="noopener">Poradnia neurologiczna – Przy Raszei</a></p>
+          </div>
+        </div>
+        <p class="hint">Wtyczka i jej treści mają charakter edukacyjny i nie zastępują porady lekarskiej.</p>
+      </section>
+
+      <section id="prywatnosc">
+        <h2>Prywatność</h2>
+        <p>Wtyczka nie wysyła żadnych danych. Ustawienia i statystyki przerw są zapisane wyłącznie w Twojej przeglądarce. Nie ma kont, analityki ani reklam. Uprawnienia: <em>alarms</em> (odmierzanie czasu), <em>idle</em> (czy jesteś przy komputerze – bez rejestrowania, co robisz), <em>notifications</em> (przypomnienia), <em>storage</em> (zapis ustawień).</p>
+      </section>
+
+      <section id="zrodla">
+        <h2>Źródła</h2>
+        <ul class="sources">
+          <li>American Academy of Ophthalmology – Computers, Digital Devices and Eye Strain.</li>
+          <li>American Optometric Association – Computer Vision Syndrome.</li>
+          <li>WHO guidelines on physical activity and sedentary behaviour, 2020.</li>
+          <li>WHO guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age, 2019.</li>
+          <li>International Myopia Institute – zalecenia dotyczące czasu spędzanego na zewnątrz.</li>
+        </ul>
+        <p>Opracowanie: <a data-link="clinic" target="_blank" rel="noopener">Centrum Medyczne Przy Raszei, Poznań</a></p>
+      </section>
+    </article>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
