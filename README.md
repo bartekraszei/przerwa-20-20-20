@@ -2,7 +2,9 @@
 
 A browser extension (Manifest V3) that reminds you to rest your eyes and move while working at a computer. One codebase runs on **Chrome, Edge, Opera, Brave, Vivaldi and Firefox**.
 
-Health content prepared by **[Centrum Medyczne Przy Raszei](https://przyraszei.pl/)**, a private medical centre in Poznań, Poland. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
+Health content prepared by **Centrum Medyczne Przy Raszei** (https://przyraszei.pl/), a private medical centre in Poznań, Poland. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
+
+Current version: **1.1.1** – downloads: https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
 
 Runs 100% locally: no network requests, no accounts, no analytics, no remote code.
 
@@ -37,7 +39,7 @@ Store listings are on the way:
 
 Brave and Vivaldi will be able to install it from the Chrome Web Store listing.
 
-Until then, download the zip from [Releases](../../releases) and load it manually:
+Until then, download the zip from Releases (https://github.com/bartekraszei/przerwa-20-20-20/releases) and load it manually:
 
 - **Chrome / Edge / Opera / Brave:** unzip `przerwa-20-20-20-chrome-*.zip` → open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the unzipped folder.
 - **Firefox:** `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `manifest.json` from the unzipped `przerwa-20-20-20-firefox-*.zip`.
@@ -51,7 +53,7 @@ Until then, download the zip from [Releases](../../releases) and load it manuall
 | `notifications` | Show break reminders. |
 | `storage` | Save settings and break statistics locally (last 14 days). |
 
-There are no host permissions: the extension cannot read the pages you visit. Links to przyraszei.pl include UTM parameters so the clinic can count visits from the extension. See [PRIVACY.md](PRIVACY.md).
+There are no host permissions: the extension cannot read the pages you visit. Links to przyraszei.pl include UTM parameters so the clinic can count visits from the extension. See https://github.com/bartekraszei/przerwa-20-20-20/blob/main/PRIVACY.md.
 
 ## Build
 
@@ -76,7 +78,7 @@ tools/            build and icon scripts
 docs/screenshots/ screenshots for this README and the stores
 ```
 
-The version is set in `tools/build.py` (`VERSION`); keep it in sync with [CHANGELOG.md](CHANGELOG.md).
+The version is set in `tools/build.py` (`VERSION`); keep it in sync with https://github.com/bartekraszei/przerwa-20-20-20/blob/main/CHANGELOG.md.
 
 ## Sources
 
@@ -93,16 +95,16 @@ The extension is for educational purposes only and is not a substitute for medic
 
 **Przerwa 20-20-20** (po angielsku *20-20-20 Break*) to bezpłatna wtyczka do przeglądarki, która przypomina o przerwach przy pracy z komputerem. Co 20 minut przez 20 sekund patrzysz w dal (co najmniej 6 m). Mniej więcej co godzinę dostajesz 2-minutowy zestaw ćwiczeń na kark, plecy i nadgarstki. Wtyczka ma też tryb dziecka z dziennym limitem czasu przed ekranem, poradnik ustawienia stanowiska pracy i sekcję „Kiedy iść do lekarza”. Nie wysyła żadnych danych. Interfejs jest po polsku i po angielsku: wtyczka dobiera język przeglądarki, a w ustawieniach można go zmienić.
 
-Treści przygotowało [Centrum Medyczne Przy Raszei](https://przyraszei.pl/) w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą:
+Treści przygotowało Centrum Medyczne Przy Raszei (https://przyraszei.pl/) w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą:
 
-- [Poradnia okulistyczna](https://przyraszei.pl/poradnie/okulistyka-poznan/)
-- [Okulista dziecięcy](https://przyraszei.pl/lekarz-specjalizacja/okulista-dzieciecy-poznan/)
-- [Poradnia ortopedyczna](https://przyraszei.pl/poradnie/ortopedia-poznan/)
-- [Fizjoterapeuta](https://przyraszei.pl/lekarz-specjalizacja/fizjoterapeuta-poznan/)
-- [Poradnia neurologiczna](https://przyraszei.pl/poradnie/neurologia-poznan/)
+- Poradnia okulistyczna: https://przyraszei.pl/poradnie/okulistyka-poznan/
+- Okulista dziecięcy: https://przyraszei.pl/lekarz-specjalizacja/okulista-dzieciecy-poznan/
+- Poradnia ortopedyczna: https://przyraszei.pl/poradnie/ortopedia-poznan/
+- Fizjoterapeuta: https://przyraszei.pl/lekarz-specjalizacja/fizjoterapeuta-poznan/
+- Poradnia neurologiczna: https://przyraszei.pl/poradnie/neurologia-poznan/
 
-Wszystkie profile kliniki (Instagram, Facebook, ZnanyLekarz, Booksy, Google Maps) w jednym miejscu: [melioo.com/przy-raszei](https://melioo.com/przy-raszei).
+Wszystkie profile kliniki (Instagram, Facebook, ZnanyLekarz, Booksy, Google Maps) w jednym miejscu: https://melioo.com/przy-raszei.
 
 ## License
 
-[MIT](LICENSE)
+MIT (https://github.com/bartekraszei/przerwa-20-20-20/blob/main/LICENSE)

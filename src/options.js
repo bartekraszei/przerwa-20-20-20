@@ -32,6 +32,7 @@ function localize(s) {
   document.title = t('optionsTitle');
   for (const a of document.querySelectorAll('[data-link]')) {
     a.href = utm(LINKS[a.dataset.link], `options-${a.dataset.link}`);
+    a.textContent = LINKS[a.dataset.link]; // tekst linku = adres URL
   }
 }
 

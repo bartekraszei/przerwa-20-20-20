@@ -2,9 +2,14 @@
 
 All notable changes to Przerwa 20-20-20 are documented here.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on Keep a Changelog (https://keepachangelog.com/en/1.1.0/), and this project adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
 The version here matches `VERSION` in `tools/build.py`. Keep them in sync with every release.
+
+## [1.1.1] – 2026-12-01
+
+### Changed
+- Every link now shows its full URL as the link text (no text anchors), in the extension and in the docs.
 
 ## [1.1.0] – 2026-12-01
 

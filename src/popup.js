@@ -96,6 +96,7 @@ for (const a of document.querySelectorAll('[data-page]')) {
 }
 
 $('clinic-link').href = utm(LINKS.clinic, 'popup');
+$('clinic-link').textContent = LINKS.clinic;
 
 load().then(() => {
   status.days = status.days.map((d) => ({ ...d, date: new Date(d.date) }));

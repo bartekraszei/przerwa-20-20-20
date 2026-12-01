@@ -186,3 +186,6 @@ button.ghost { background: transparent; }
 .card ul { font-size: 14px; }
 .urgent { font-size: 14px; color: var(--warn); }
 .sources { font-size: 14px; color: var(--muted); }
+
+/* adresy URL jako tekst linków – zawijanie długich adresów */
+.source a, .card a, .guide a { overflow-wrap: anywhere; }

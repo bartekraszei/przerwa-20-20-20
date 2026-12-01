@@ -80,9 +80,9 @@ const STRINGS = {
     linkEyeChild: 'Okulista dziecięcy – Przy Raszei',
     sourceMove: 'Ćwicz bez bólu – jeśli ruch boli, przerwij go. Ból pleców, karku lub drętwienie rąk utrzymuje się? ',
     linkOrtho: 'Ortopeda',
-    or: ' lub ',
+    or: ' · ',
     linkPhysio: 'fizjoterapeuta',
-    sourceMoveEnd: ' – Centrum Medyczne Przy Raszei.',
+    sourceMoveEnd: ' (Centrum Medyczne Przy Raszei).',
     eyeTips: [
       'Przy pracy z ekranem mrugamy znacznie rzadziej niż zwykle. Zamknij teraz powoli oczy i mrugnij kilka razy, domykając powieki do końca.',
       'Jasność ekranu ustaw podobnie do jasności otoczenia – ekran nie powinien „świecić” w ciemnym pokoju.',
@@ -201,8 +201,8 @@ const STRINGS = {
         <li>ostatnie badanie wzroku było ponad 2 lata temu.</li>
       </ul>
       <p class="urgent"><strong>Pilnie:</strong> nagłe pogorszenie widzenia, ból oka, błyski, „zasłona” lub nagły wysyp mętów w polu widzenia.</p>
-      <p><a data-link="okulistyka" target="_blank" rel="noopener">Poradnia okulistyczna – Przy Raszei</a><br>
-         <a data-link="okulistaDzieciecy" target="_blank" rel="noopener">Okulista dziecięcy – Przy Raszei</a></p>
+      <p>Poradnia okulistyczna – Przy Raszei: <a data-link="okulistyka" target="_blank" rel="noopener"></a><br>
+         Okulista dziecięcy – Przy Raszei: <a data-link="okulistaDzieciecy" target="_blank" rel="noopener"></a></p>
     </div>
     <div class="card">
       <h3>Ortopeda lub fizjoterapeuta</h3>
@@ -211,8 +211,8 @@ const STRINGS = {
         <li>ból nadgarstka, mrowienie palców (zwłaszcza w nocy),</li>
         <li>ograniczona ruchomość szyi lub pleców.</li>
       </ul>
-      <p><a data-link="ortopedia" target="_blank" rel="noopener">Poradnia ortopedyczna – Przy Raszei</a><br>
-         <a data-link="fizjoterapeuta" target="_blank" rel="noopener">Fizjoterapeuta – Przy Raszei</a></p>
+      <p>Poradnia ortopedyczna – Przy Raszei: <a data-link="ortopedia" target="_blank" rel="noopener"></a><br>
+         Fizjoterapeuta – Przy Raszei: <a data-link="fizjoterapeuta" target="_blank" rel="noopener"></a></p>
     </div>
     <div class="card">
       <h3>Neurolog</h3>
@@ -222,7 +222,7 @@ const STRINGS = {
         <li>nawracające, silne bóle głowy.</li>
       </ul>
       <p class="urgent"><strong>Pilnie (112):</strong> nagły, bardzo silny ból głowy, zaburzenia mowy, opadnięcie kącika ust, niedowład ręki lub nogi.</p>
-      <p><a data-link="neurologia" target="_blank" rel="noopener">Poradnia neurologiczna – Przy Raszei</a></p>
+      <p>Poradnia neurologiczna – Przy Raszei: <a data-link="neurologia" target="_blank" rel="noopener"></a></p>
     </div>
   </div>
   <p class="hint">Wtyczka i jej treści mają charakter edukacyjny i nie zastępują porady lekarskiej.</p>
@@ -240,7 +240,7 @@ const STRINGS = {
     <li>WHO guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age, 2019.</li>
     <li>International Myopia Institute – zalecenia dotyczące czasu spędzanego na zewnątrz.</li>
   </ul>
-  <p>Opracowanie: <a data-link="clinic" target="_blank" rel="noopener">Centrum Medyczne Przy Raszei, Poznań</a> · <a data-link="profiles" target="_blank" rel="noopener">wszystkie profile kliniki</a></p>
+  <p>Opracowanie: Centrum Medyczne Przy Raszei, Poznań – <a data-link="clinic" target="_blank" rel="noopener"></a> · wszystkie profile kliniki: <a data-link="profiles" target="_blank" rel="noopener"></a></p>
 </section>`,
   },
 
@@ -317,9 +317,9 @@ const STRINGS = {
     linkEyeChild: "Children's eye doctor – Przy Raszei, Poznań",
     sourceMove: 'Exercise without pain – if a movement hurts, stop. Back or neck pain, or numb hands that persist? ',
     linkOrtho: 'Orthopaedist',
-    or: ' or ',
+    or: ' · ',
     linkPhysio: 'physiotherapist',
-    sourceMoveEnd: ' – Centrum Medyczne Przy Raszei, Poznań.',
+    sourceMoveEnd: ' (Centrum Medyczne Przy Raszei, Poznań).',
     eyeTips: [
       'We blink much less often while looking at a screen. Close your eyes slowly now and blink a few times, closing your eyelids fully.',
       'Set screen brightness close to the brightness of the room – the screen should not "glow" in a dark room.',
@@ -437,8 +437,8 @@ const STRINGS = {
         <li>your last eye test was more than 2 years ago.</li>
       </ul>
       <p class="urgent"><strong>Urgent:</strong> sudden loss of vision, eye pain, flashes of light, a "curtain" or a sudden shower of floaters in your field of vision.</p>
-      <p><a data-link="okulistyka" target="_blank" rel="noopener">Ophthalmology – Przy Raszei, Poznań</a><br>
-         <a data-link="okulistaDzieciecy" target="_blank" rel="noopener">Children's eye doctor – Przy Raszei, Poznań</a></p>
+      <p>Ophthalmology – Przy Raszei, Poznań: <a data-link="okulistyka" target="_blank" rel="noopener"></a><br>
+         Children's eye doctor – Przy Raszei, Poznań: <a data-link="okulistaDzieciecy" target="_blank" rel="noopener"></a></p>
     </div>
     <div class="card">
       <h3>Orthopaedist or physiotherapist</h3>
@@ -447,8 +447,8 @@ const STRINGS = {
         <li>wrist pain, tingling fingers (especially at night),</li>
         <li>reduced mobility of the neck or back.</li>
       </ul>
-      <p><a data-link="ortopedia" target="_blank" rel="noopener">Orthopaedics – Przy Raszei, Poznań</a><br>
-         <a data-link="fizjoterapeuta" target="_blank" rel="noopener">Physiotherapy – Przy Raszei, Poznań</a></p>
+      <p>Orthopaedics – Przy Raszei, Poznań: <a data-link="ortopedia" target="_blank" rel="noopener"></a><br>
+         Physiotherapy – Przy Raszei, Poznań: <a data-link="fizjoterapeuta" target="_blank" rel="noopener"></a></p>
     </div>
     <div class="card">
       <h3>Neurologist</h3>
@@ -458,7 +458,7 @@ const STRINGS = {
         <li>recurring, severe headaches.</li>
       </ul>
       <p class="urgent"><strong>Call emergency services (112 / 911):</strong> sudden, very severe headache, difficulty speaking, a drooping corner of the mouth, weakness in an arm or leg.</p>
-      <p><a data-link="neurologia" target="_blank" rel="noopener">Neurology – Przy Raszei, Poznań</a></p>
+      <p>Neurology – Przy Raszei, Poznań: <a data-link="neurologia" target="_blank" rel="noopener"></a></p>
     </div>
   </div>
   <p class="hint">The extension and its content are for educational purposes only and are not a substitute for medical advice. Linked clinic pages are in Polish.</p>
@@ -476,7 +476,7 @@ const STRINGS = {
     <li>WHO guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age, 2019.</li>
     <li>International Myopia Institute – recommendations on time spent outdoors.</li>
   </ul>
-  <p>Prepared by <a data-link="clinic" target="_blank" rel="noopener">Centrum Medyczne Przy Raszei, Poznań, Poland</a> · <a data-link="profiles" target="_blank" rel="noopener">all clinic profiles</a></p>
+  <p>Prepared by Centrum Medyczne Przy Raszei, Poznań, Poland – <a data-link="clinic" target="_blank" rel="noopener"></a> · all clinic profiles: <a data-link="profiles" target="_blank" rel="noopener"></a></p>
 </section>`,
   },
 };

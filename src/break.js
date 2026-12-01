@@ -54,8 +54,9 @@ async function pickExercises(count) {
   return list;
 }
 
-function link(url, content, text) {
-  return el('a', { href: utm(url, content), target: '_blank', rel: 'noopener', textContent: text });
+// Tekst linku = sam adres URL (bez UTM); UTM tylko w href
+function link(url, content) {
+  return el('a', { href: utm(url, content), target: '_blank', rel: 'noopener', textContent: url });
 }
 
 function renderSource(s) {
@@ -63,16 +64,17 @@ function renderSource(s) {
   if (TYPE === 'eye') {
     footer.append(
       t('sourceEye'),
-      s.childMode
-        ? link(LINKS.okulistaDzieciecy, 'break-eye', t('linkEyeChild'))
-        : link(LINKS.okulistyka, 'break-eye', t('linkEye')),
+      `${t(s.childMode ? 'linkEyeChild' : 'linkEye')}: `,
+      link(s.childMode ? LINKS.okulistaDzieciecy : LINKS.okulistyka, 'break-eye'),
     );
   } else {
     footer.append(
       t('sourceMove'),
-      link(LINKS.ortopedia, 'break-move', t('linkOrtho')),
+      `${t('linkOrtho')}: `,
+      link(LINKS.ortopedia, 'break-move'),
       t('or'),
-      link(LINKS.fizjoterapeuta, 'break-move', t('linkPhysio')),
+      `${t('linkPhysio')}: `,
+      link(LINKS.fizjoterapeuta, 'break-move'),
       t('sourceMoveEnd'),
     );
   }
