@@ -1,8 +1,8 @@
-# Privacy policy – Przerwa 20-20-20
+# Privacy policy – 20-20-20 Break (Przerwa 20-20-20)
 
 Last updated: 1 December 2026
 
-**Przerwa 20-20-20** does not collect, transmit or share any personal data. It makes no network requests and has no accounts, analytics, cookies or ads.
+**20-20-20 Break** (Polish name: Przerwa 20-20-20) does not collect, transmit or share any personal data. It makes no network requests and has no accounts, analytics, cookies or ads.
 
 ## What is stored, and where
 
@@ -32,4 +32,4 @@ Centrum Medyczne Przy Raszei, ul. Michała Barzyńskiego 6, 60-866 Poznań, Pola
 
 ---
 
-Polska wersja: https://github.com/bartekraszei/przerwa-20-20-20/blob/main/store/POLITYKA-PRYWATNOSCI.md
+Online: https://bartekraszei.github.io/przerwa-20-20-20/privacy/ · Polska wersja: https://bartekraszei.github.io/przerwa-20-20-20/prywatnosc/

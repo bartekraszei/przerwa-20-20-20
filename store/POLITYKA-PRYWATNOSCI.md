@@ -1,6 +1,6 @@
 # Polityka prywatności rozszerzenia „Przerwa 20-20-20 – oczy i kręgosłup”
 
-*Do opublikowania pod adresem https://przyraszei.pl/narzedzia/przerwa-20-20-20/prywatnosc/ (lub jako sekcja istniejącej polityki prywatności).*
+*Opublikowana pod adresem https://bartekraszei.github.io/przerwa-20-20-20/prywatnosc/ (English: https://bartekraszei.github.io/przerwa-20-20-20/privacy/).*
 
 Ostatnia aktualizacja: 1 grudnia 2026 r.
 

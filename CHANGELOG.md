@@ -6,6 +6,14 @@ The format is based on Keep a Changelog (https://keepachangelog.com/en/1.1.0/), 
 
 The version here matches `VERSION` in `tools/build.py`. Keep them in sync with every release.
 
+## [1.1.2] – 2026-12-01
+
+### Added
+- Website on GitHub Pages: https://bartekraszei.github.io/przerwa-20-20-20/ (Polish), https://bartekraszei.github.io/przerwa-20-20-20/en/ (English), privacy policy at https://bartekraszei.github.io/przerwa-20-20-20/privacy/ and https://bartekraszei.github.io/przerwa-20-20-20/prywatnosc/.
+
+### Changed
+- Extension `homepage_url` now points to the website.
+
 ## [1.1.1] – 2026-12-01
 
 ### Changed

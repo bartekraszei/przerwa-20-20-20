@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 
 BASE = {
     "manifest_version": 3,
@@ -19,7 +19,7 @@ BASE = {
     "default_locale": "en",
     "version": VERSION,
     "description": "__MSG_extDescription__",
-    "homepage_url": "https://przyraszei.pl/",
+    "homepage_url": "https://bartekraszei.github.io/przerwa-20-20-20/",
     "icons": {str(s): f"icons/icon-{s}.png" for s in (16, 32, 48, 128)},
     "action": {
         "default_title": "__MSG_extShortName__",
