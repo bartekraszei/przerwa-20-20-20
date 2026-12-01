@@ -99,6 +99,8 @@ Treści przygotowało [Centrum Medyczne Przy Raszei](https://przyraszei.pl/) w P
 - [Fizjoterapeuta](https://przyraszei.pl/lekarz-specjalizacja/fizjoterapeuta-poznan/)
 - [Poradnia neurologiczna](https://przyraszei.pl/poradnie/neurologia-poznan/)
 
+Wszystkie profile kliniki (Instagram, Facebook, ZnanyLekarz, Booksy, Google Maps) w jednym miejscu: [melioo.com/przy-raszei](https://melioo.com/przy-raszei).
+
 ## License
 
 [MIT](LICENSE)

@@ -28,7 +28,7 @@ The extension contains links to [przyraszei.pl](https://przyraszei.pl/) with UTM
 
 ## Contact
 
-Centrum Medyczne Przy Raszei, ul. Michała Barzyńskiego 6, 60-866 Poznań, Poland. Email: rejestracja@przyraszei.pl
+Centrum Medyczne Przy Raszei, ul. Michała Barzyńskiego 6, 60-866 Poznań, Poland. Email: rejestracja@przyraszei.pl · All clinic profiles: [melioo.com/przy-raszei](https://melioo.com/przy-raszei)
 
 ---
 
