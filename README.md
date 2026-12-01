@@ -16,6 +16,19 @@ Runs 100% locally: no network requests, no accounts, no analytics, no remote cod
   <img src="docs/screenshots/move-break.png" alt="Movement break with desk exercises" width="200">
 </p>
 
+## Find it on
+
+- Website (English): https://bartekraszei.github.io/przerwa-20-20-20/en/
+- Website (Polish): https://bartekraszei.github.io/przerwa-20-20-20/
+- Privacy policy: https://bartekraszei.github.io/przerwa-20-20-20/privacy/
+- Downloads (latest release): https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
+- GitHub: https://github.com/bartekraszei/przerwa-20-20-20
+- GitLab mirror: https://gitlab.com/bartekraszei/przerwa-20-20-20
+- SourceForge: https://sourceforge.net/projects/przerwa-20-20-20/
+- SaaSHub: https://www.saashub.com/20-20-20-break
+- Centrum Medyczne Przy Raszei: https://przyraszei.pl/
+- All clinic profiles: https://melioo.com/przy-raszei
+
 ## The 20-20-20 rule
 
 Every **20 minutes**, look at something at least **20 feet (about 6 m)** away for **20 seconds**. Near work keeps the eye's focusing muscle contracted, and we blink much less while looking at a screen. A short look into the distance helps reduce symptoms of digital eye strain: burning, dryness, blurred vision and headaches. The rule is recommended by the American Academy of Ophthalmology and the American Optometric Association.
@@ -97,7 +110,8 @@ The extension is for educational purposes only and is not a substitute for medic
 
 **Przerwa 20-20-20** (po angielsku *20-20-20 Break*) to bezpłatna wtyczka do przeglądarki, która przypomina o przerwach przy pracy z komputerem. Co 20 minut przez 20 sekund patrzysz w dal (co najmniej 6 m). Mniej więcej co godzinę dostajesz 2-minutowy zestaw ćwiczeń na kark, plecy i nadgarstki. Wtyczka ma też tryb dziecka z dziennym limitem czasu przed ekranem, poradnik ustawienia stanowiska pracy i sekcję „Kiedy iść do lekarza”. Nie wysyła żadnych danych. Interfejs jest po polsku i po angielsku: wtyczka dobiera język przeglądarki, a w ustawieniach można go zmienić.
 
-Strona wtyczki: https://bartekraszei.github.io/przerwa-20-20-20/
+Strona wtyczki: https://bartekraszei.github.io/przerwa-20-20-20/ · polityka prywatności: https://bartekraszei.github.io/przerwa-20-20-20/prywatnosc/
+Kopie i katalogi: https://gitlab.com/bartekraszei/przerwa-20-20-20 · https://sourceforge.net/projects/przerwa-20-20-20/ · https://www.saashub.com/20-20-20-break
 
 Treści przygotowało Centrum Medyczne Przy Raszei (https://przyraszei.pl/) w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą:
 

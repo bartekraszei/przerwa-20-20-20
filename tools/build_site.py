@@ -17,6 +17,8 @@ VERSION = (ROOT / "tools" / "build.py").read_text(encoding="utf-8").split('VERSI
 BASE = "https://bartekraszei.github.io/przerwa-20-20-20/"
 REPO = "https://github.com/bartekraszei/przerwa-20-20-20"
 GITLAB = "https://gitlab.com/bartekraszei/przerwa-20-20-20"
+SOURCEFORGE = "https://sourceforge.net/projects/przerwa-20-20-20/"
+SAASHUB = "https://www.saashub.com/20-20-20-break"
 RELEASES = REPO + "/releases/latest"
 CLINIC = "https://przyraszei.pl/"
 PROFILES = "https://melioo.com/przy-raszei"
@@ -127,6 +129,8 @@ T = {
             ("Wszystkie profile kliniki", PROFILES),
             ("Kod (GitHub)", REPO),
             ("Kopia kodu (GitLab)", GITLAB),
+            ("SourceForge", SOURCEFORGE),
+            ("SaaSHub", SAASHUB),
         ],
         "foot_addr": "ul. Michała Barzyńskiego 6, 60-866 Poznań · rejestracja@przyraszei.pl",
         "back": "Strona główna wtyczki",
@@ -214,6 +218,8 @@ T = {
             ("All clinic profiles", PROFILES),
             ("Source code (GitHub)", REPO),
             ("Source mirror (GitLab)", GITLAB),
+            ("SourceForge", SOURCEFORGE),
+            ("SaaSHub", SAASHUB),
         ],
         "foot_addr": "ul. Michała Barzyńskiego 6, 60-866 Poznań, Poland · rejestracja@przyraszei.pl",
         "back": "Extension home page",
@@ -299,12 +305,13 @@ def jsonld(lang: str) -> str:
         "downloadUrl": RELEASES,
         "license": "https://opensource.org/license/mit",
         "codeRepository": REPO,
+        "sameAs": [REPO, GITLAB, SOURCEFORGE, SAASHUB],
         "screenshot": [f"{BASE}assets/screens/{t['shots_dir']}/{s}.png" for s, _ in t["shots"]],
         "publisher": {
             "@type": "MedicalClinic",
             "name": "Centrum Medyczne Przy Raszei",
             "url": CLINIC,
-            "sameAs": [PROFILES, "https://github.com/bartekraszei", "https://gitlab.com/bartekraszei"],
+            "sameAs": [PROFILES, "https://github.com/bartekraszei", "https://gitlab.com/bartekraszei", "https://sourceforge.net/u/bartekraszei/profile/"],
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "ul. Michała Barzyńskiego 6",
