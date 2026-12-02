@@ -22,13 +22,6 @@ SAASHUB = "https://www.saashub.com/20-20-20-break"
 RELEASES = REPO + "/releases/latest"
 CLINIC = "https://przyraszei.pl/"
 PROFILES = "https://melioo.com/przy-raszei"
-L = {
-    "okulistyka": "https://przyraszei.pl/poradnie/okulistyka-poznan/",
-    "okulistaDzieciecy": "https://przyraszei.pl/lekarz-specjalizacja/okulista-dzieciecy-poznan/",
-    "ortopedia": "https://przyraszei.pl/poradnie/ortopedia-poznan/",
-    "fizjoterapeuta": "https://przyraszei.pl/lekarz-specjalizacja/fizjoterapeuta-poznan/",
-    "neurologia": "https://przyraszei.pl/poradnie/neurologia-poznan/",
-}
 PAGES = {
     "pl": {"home": BASE, "privacy": BASE + "prywatnosc/"},
     "en": {"home": BASE + "en/", "privacy": BASE + "privacy/"},
@@ -95,18 +88,17 @@ T = {
                 "częste bóle głowy po pracy przy komputerze",
                 "ostatnie badanie wzroku ponad 2 lata temu",
             ], "Pilnie: nagłe pogorszenie widzenia, ból oka, błyski, „zasłona” lub nagły wysyp mętów w polu widzenia.",
-             [("Poradnia okulistyczna", L["okulistyka"]), ("Okulista dziecięcy", L["okulistaDzieciecy"])]),
+             []),
             ("Ortopeda lub fizjoterapeuta", [
                 "ból karku, pleców lub barków trwający dłużej niż kilka tygodni",
                 "ból nadgarstka, mrowienie palców (zwłaszcza w nocy)",
                 "ograniczona ruchomość szyi lub pleców",
-            ], "", [("Poradnia ortopedyczna", L["ortopedia"]), ("Fizjoterapeuta", L["fizjoterapeuta"])]),
+            ], "", []),
             ("Neurolog", [
                 "ból pleców lub karku promieniujący do ręki albo nogi",
                 "drętwienie lub osłabienie siły w rękach",
                 "nawracające, silne bóle głowy",
-            ], "Pilnie (112): nagły, bardzo silny ból głowy, zaburzenia mowy, opadnięcie kącika ust, niedowład ręki lub nogi.",
-             [("Poradnia neurologiczna", L["neurologia"])]),
+            ], "Pilnie (112): nagły, bardzo silny ból głowy, zaburzenia mowy, opadnięcie kącika ust, niedowład ręki lub nogi.", []),
         ],
         "doc_note": "Wtyczka i ta strona mają charakter edukacyjny i nie zastępują porady lekarskiej.",
         "inst_h": "Instalacja ręczna (zanim wtyczka trafi do sklepów)",
@@ -184,18 +176,17 @@ T = {
                 "frequent headaches after computer work",
                 "last eye test more than 2 years ago",
             ], "Urgent: sudden loss of vision, eye pain, flashes of light, a “curtain” or a sudden shower of floaters.",
-             [("Ophthalmology (Poznań, Polish page)", L["okulistyka"]), ("Children's eye doctor (Poznań, Polish page)", L["okulistaDzieciecy"])]),
+             []),
             ("Orthopaedist or physiotherapist", [
                 "neck, back or shoulder pain lasting more than a few weeks",
                 "wrist pain, tingling fingers (especially at night)",
                 "reduced mobility of the neck or back",
-            ], "", [("Orthopaedics (Poznań, Polish page)", L["ortopedia"]), ("Physiotherapy (Poznań, Polish page)", L["fizjoterapeuta"])]),
+            ], "", []),
             ("Neurologist", [
                 "back or neck pain radiating to an arm or leg",
                 "numbness or weakness in the hands",
                 "recurring, severe headaches",
-            ], "Call emergency services (112 / 911): sudden, very severe headache, difficulty speaking, a drooping corner of the mouth, weakness in an arm or leg.",
-             [("Neurology (Poznań, Polish page)", L["neurologia"])]),
+            ], "Call emergency services (112 / 911): sudden, very severe headache, difficulty speaking, a drooping corner of the mouth, weakness in an arm or leg.", []),
         ],
         "doc_note": "The extension and this page are for educational purposes only and are not a substitute for medical advice.",
         "inst_h": "Manual installation (until the extension is in the stores)",
@@ -336,10 +327,10 @@ def home(lang: str) -> str:
         )
     cards = []
     for title, items, urgent, links in t["doc"]:
+        # bez linków do podstron przyraszei.pl (decyzja właściciela: wygląda spamowo)
         lis = "".join(f"<li>{html.escape(x)}</li>" for x in items)
         urg = f'<p class="urgent">{html.escape(urgent)}</p>' if urgent else ""
-        lk = "<br>".join(labeled(lbl, url) for lbl, url in links)
-        cards.append(f'    <div class="card"><h3>{html.escape(title)}</h3><ul>{lis}</ul>{urg}<p class="links">{lk}</p></div>')
+        cards.append(f'    <div class="card"><h3>{html.escape(title)}</h3><ul>{lis}</ul>{urg}</div>')
     dl = "\n".join(f"    <li>{labeled(lbl, url)}</li>" for lbl, url in t["dl"])
     feats = "\n".join(f"    <li>{f}</li>" for f in t["feat"])
     setup = "\n".join(f"    <li>{html.escape(x)}</li>" for x in t["setup"])
