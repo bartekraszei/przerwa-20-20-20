@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 
 BASE = {
     "manifest_version": 3,

@@ -59,25 +59,9 @@ function link(url, content) {
   return el('a', { href: utm(url, content), target: '_blank', rel: 'noopener', textContent: url });
 }
 
-function renderSource(s) {
-  const footer = $('source');
-  if (TYPE === 'eye') {
-    footer.append(
-      t('sourceEye'),
-      `${t(s.childMode ? 'linkEyeChild' : 'linkEye')}: `,
-      link(s.childMode ? LINKS.okulistaDzieciecy : LINKS.okulistyka, 'break-eye'),
-    );
-  } else {
-    footer.append(
-      t('sourceMove'),
-      `${t('linkOrtho')}: `,
-      link(LINKS.ortopedia, 'break-move'),
-      t('or'),
-      `${t('linkPhysio')}: `,
-      link(LINKS.fizjoterapeuta, 'break-move'),
-      t('sourceMoveEnd'),
-    );
-  }
+function renderSource() {
+  // tylko domena główna kliniki – bez linków do podstron poradni
+  $('source').append(t(TYPE === 'eye' ? 'sourceEye' : 'sourceMove'), t('sourceBy'), link(LINKS.clinic, `break-${TYPE}`));
 }
 
 async function main() {
@@ -114,7 +98,7 @@ async function main() {
     });
     content.append(list);
   }
-  renderSource(s);
+  renderSource();
   document.title = `${$('kicker').textContent} – ${t('appName')}`;
 
   const ring = $('ring');

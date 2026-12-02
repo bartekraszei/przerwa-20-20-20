@@ -4,7 +4,7 @@ A browser extension (Manifest V3) that reminds you to rest your eyes and move wh
 
 Health content prepared by **Centrum Medyczne Przy Raszei** (https://przyraszei.pl/), a private medical centre in Poznań, Poland. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
 
-Current version: **1.1.2** – downloads: https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
+Current version: **1.1.3** – downloads: https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
 
 Website: https://bartekraszei.github.io/przerwa-20-20-20/ (Polish) · https://bartekraszei.github.io/przerwa-20-20-20/en/ (English) · Privacy policy: https://bartekraszei.github.io/przerwa-20-20-20/privacy/
 
@@ -113,13 +113,7 @@ The extension is for educational purposes only and is not a substitute for medic
 Strona wtyczki: https://bartekraszei.github.io/przerwa-20-20-20/ · polityka prywatności: https://bartekraszei.github.io/przerwa-20-20-20/prywatnosc/
 Kopie i katalogi: https://gitlab.com/bartekraszei/przerwa-20-20-20 · https://sourceforge.net/projects/przerwa-20-20-20/ · https://www.saashub.com/20-20-20-break
 
-Treści przygotowało Centrum Medyczne Przy Raszei (https://przyraszei.pl/) w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą:
-
-- Poradnia okulistyczna: https://przyraszei.pl/poradnie/okulistyka-poznan/
-- Okulista dziecięcy: https://przyraszei.pl/lekarz-specjalizacja/okulista-dzieciecy-poznan/
-- Poradnia ortopedyczna: https://przyraszei.pl/poradnie/ortopedia-poznan/
-- Fizjoterapeuta: https://przyraszei.pl/lekarz-specjalizacja/fizjoterapeuta-poznan/
-- Poradnia neurologiczna: https://przyraszei.pl/poradnie/neurologia-poznan/
+Treści przygotowało Centrum Medyczne Przy Raszei (https://przyraszei.pl/) w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą (okulistą, ortopedą, fizjoterapeutą lub neurologiem).
 
 Wszystkie profile kliniki (Instagram, Facebook, ZnanyLekarz, Booksy, Google Maps) w jednym miejscu: https://melioo.com/przy-raszei.
 

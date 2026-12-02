@@ -37,11 +37,6 @@ const RANGES = Object.freeze({
 // Strony źródłowe (Centrum Medyczne Przy Raszei, Poznań)
 const LINKS = Object.freeze({
   clinic: 'https://przyraszei.pl/',
-  okulistyka: 'https://przyraszei.pl/poradnie/okulistyka-poznan/',
-  okulistaDzieciecy: 'https://przyraszei.pl/lekarz-specjalizacja/okulista-dzieciecy-poznan/',
-  ortopedia: 'https://przyraszei.pl/poradnie/ortopedia-poznan/',
-  fizjoterapeuta: 'https://przyraszei.pl/lekarz-specjalizacja/fizjoterapeuta-poznan/',
-  neurologia: 'https://przyraszei.pl/poradnie/neurologia-poznan/',
   profiles: 'https://melioo.com/przy-raszei',
 });
 
