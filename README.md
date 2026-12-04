@@ -1,14 +1,10 @@
 # 20-20-20 Break (Przerwa 20-20-20) – eye and posture breaks
 
-A browser extension (Manifest V3) that reminds you to rest your eyes and move while working at a computer. One codebase runs on **Chrome, Edge, Opera, Brave, Vivaldi and Firefox**.
+A browser extension (Manifest V3) that reminds you to rest your eyes and move while working at a computer. One codebase runs on **Chrome, Edge, Opera, Brave, Vivaldi and Firefox**. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
 
-Health content prepared by **Centrum Medyczne Przy Raszei** (https://przyraszei.pl/), a private medical centre in Poznań, Poland. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
+Health content: **Centrum Medyczne Przy Raszei**, Poznań, Poland – https://przyraszei.pl/ · all clinic profiles: https://melioo.com/przy-raszei
 
-Current version: **1.1.3** – downloads: https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
-
-Website: https://bartekraszei.github.io/przerwa-20-20-20/ (Polish) · https://bartekraszei.github.io/przerwa-20-20-20/en/ (English) · Privacy policy: https://bartekraszei.github.io/przerwa-20-20-20/privacy/
-
-Runs 100% locally: no network requests, no accounts, no analytics, no remote code.
+Runs 100% locally: no network requests, no accounts, no analytics, no remote code. Current version: **1.2.0**.
 
 <p>
   <img src="docs/screenshots/eye-break.png" alt="Eye break window with a 20-second countdown" width="260">
@@ -16,18 +12,12 @@ Runs 100% locally: no network requests, no accounts, no analytics, no remote cod
   <img src="docs/screenshots/move-break.png" alt="Movement break with desk exercises" width="200">
 </p>
 
-## Find it on
+## Links
 
-- Website (English): https://bartekraszei.github.io/przerwa-20-20-20/en/
-- Website (Polish): https://bartekraszei.github.io/przerwa-20-20-20/
+- Website: https://bartekraszei.github.io/przerwa-20-20-20/en/ (Polish: https://bartekraszei.github.io/przerwa-20-20-20/)
 - Privacy policy: https://bartekraszei.github.io/przerwa-20-20-20/privacy/
-- Downloads (latest release): https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
-- GitHub: https://github.com/bartekraszei/przerwa-20-20-20
-- GitLab mirror: https://gitlab.com/bartekraszei/przerwa-20-20-20
-- SourceForge: https://sourceforge.net/projects/przerwa-20-20-20/
-- SaaSHub: https://www.saashub.com/20-20-20-break
-- Centrum Medyczne Przy Raszei: https://przyraszei.pl/
-- All clinic profiles: https://melioo.com/przy-raszei
+- Downloads: https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
+- Mirrors and listings: https://gitlab.com/bartekraszei/przerwa-20-20-20 · https://sourceforge.net/projects/przerwa-20-20-20/ · https://www.saashub.com/20-20-20-break
 
 ## The 20-20-20 rule
 
@@ -45,16 +35,9 @@ Every **20 minutes**, look at something at least **20 feet (about 6 m)** away fo
 
 ## Install
 
-Store listings are on the way:
+Store listings (Chrome Web Store, Microsoft Edge Add-ons, Firefox Add-ons, Opera Add-ons) are on the way. Brave and Vivaldi will install it from the Chrome Web Store.
 
-- Chrome Web Store: pending
-- Microsoft Edge Add-ons: pending
-- Firefox Add-ons (AMO): pending
-- Opera Add-ons: pending
-
-Brave and Vivaldi will be able to install it from the Chrome Web Store listing.
-
-Until then, download the zip from Releases (https://github.com/bartekraszei/przerwa-20-20-20/releases) and load it manually:
+Until then, download a zip from the Downloads link above and load it manually:
 
 - **Chrome / Edge / Opera / Brave:** unzip `przerwa-20-20-20-chrome-*.zip` → open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the unzipped folder.
 - **Firefox:** `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `manifest.json` from the unzipped `przerwa-20-20-20-firefox-*.zip`.
@@ -68,7 +51,7 @@ Until then, download the zip from Releases (https://github.com/bartekraszei/prze
 | `notifications` | Show break reminders. |
 | `storage` | Save settings and break statistics locally (last 14 days). |
 
-There are no host permissions: the extension cannot read the pages you visit. Links to przyraszei.pl include UTM parameters so the clinic can count visits from the extension. See https://github.com/bartekraszei/przerwa-20-20-20/blob/main/PRIVACY.md.
+There are no host permissions: the extension cannot read the pages you visit. Details: `PRIVACY.md` and the privacy policy linked above.
 
 ## Build
 
@@ -76,12 +59,13 @@ The manifest is generated per browser, so `src/` has no `manifest.json`.
 
 ```bash
 python tools/build.py        # → dist/chrome, dist/firefox and versioned .zip files
+python tools/build_site.py   # → docs/ (GitHub Pages website)
 python tools/make_icons.py   # regenerate icons (needs Pillow)
 ```
 
 ```
 src/
-  common.js       settings, links, shared helpers
+  common.js       settings, shared helpers
   i18n.js         English and Polish strings (UI, exercises, guide)
   _locales/       extension name and description per language
   background.js   break scheduling, idle detection, statistics, badge
@@ -89,11 +73,11 @@ src/
   break.*         break window (countdown, exercises, tips)
   options.*       settings, workstation guide, "when to see a doctor"
   icons/          16–128 px icons
-tools/            build and icon scripts
-docs/             GitHub Pages website (generated by tools/build_site.py) and README screenshots
+tools/            build, website and image scripts
+docs/             GitHub Pages website and README screenshots
 ```
 
-The version is set in `tools/build.py` (`VERSION`); keep it in sync with https://github.com/bartekraszei/przerwa-20-20-20/blob/main/CHANGELOG.md.
+The version is set in `tools/build.py` (`VERSION`); keep it in sync with `CHANGELOG.md`.
 
 ## Sources
 
@@ -108,15 +92,10 @@ The extension is for educational purposes only and is not a substitute for medic
 
 ## Po polsku
 
-**Przerwa 20-20-20** (po angielsku *20-20-20 Break*) to bezpłatna wtyczka do przeglądarki, która przypomina o przerwach przy pracy z komputerem. Co 20 minut przez 20 sekund patrzysz w dal (co najmniej 6 m). Mniej więcej co godzinę dostajesz 2-minutowy zestaw ćwiczeń na kark, plecy i nadgarstki. Wtyczka ma też tryb dziecka z dziennym limitem czasu przed ekranem, poradnik ustawienia stanowiska pracy i sekcję „Kiedy iść do lekarza”. Nie wysyła żadnych danych. Interfejs jest po polsku i po angielsku: wtyczka dobiera język przeglądarki, a w ustawieniach można go zmienić.
+**Przerwa 20-20-20** (po angielsku *20-20-20 Break*) to bezpłatna wtyczka do przeglądarki, która przypomina o przerwach przy pracy z komputerem. Co 20 minut przez 20 sekund patrzysz w dal (co najmniej 6 m). Mniej więcej co godzinę dostajesz 2-minutowy zestaw ćwiczeń na kark, plecy i nadgarstki. Wtyczka ma też tryb dziecka z dziennym limitem czasu przed ekranem, poradnik ustawienia stanowiska pracy i sekcję „Kiedy iść do lekarza”. Nie wysyła żadnych danych. Interfejs jest po polsku i po angielsku.
 
-Strona wtyczki: https://bartekraszei.github.io/przerwa-20-20-20/ · polityka prywatności: https://bartekraszei.github.io/przerwa-20-20-20/prywatnosc/
-Kopie i katalogi: https://gitlab.com/bartekraszei/przerwa-20-20-20 · https://sourceforge.net/projects/przerwa-20-20-20/ · https://www.saashub.com/20-20-20-break
-
-Treści przygotowało Centrum Medyczne Przy Raszei (https://przyraszei.pl/) w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą (okulistą, ortopedą, fizjoterapeutą lub neurologiem).
-
-Wszystkie profile kliniki (Instagram, Facebook, ZnanyLekarz, Booksy, Google Maps) w jednym miejscu: https://melioo.com/przy-raszei.
+Treści przygotowało Centrum Medyczne Przy Raszei w Poznaniu. Jeśli zmęczenie oczu lub bóle pleców nie mijają mimo przerw, warto skonsultować się ze specjalistą (okulistą, ortopedą, fizjoterapeutą lub neurologiem). Adresy strony wtyczki, polityki prywatności i pobierania są w sekcji „Links” wyżej.
 
 ## License
 
-MIT (https://github.com/bartekraszei/przerwa-20-20-20/blob/main/LICENSE)
+MIT – see `LICENSE`.

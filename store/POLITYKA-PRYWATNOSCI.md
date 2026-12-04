@@ -30,7 +30,7 @@ Rozszerzenie nie ma dostępu do treści odwiedzanych stron ani do historii przeg
 
 ## Linki do serwisu przyraszei.pl
 
-Rozszerzenie zawiera odnośniki do stron serwisu przyraszei.pl z parametrami UTM (np. `utm_source=przerwa-20-20-20`), które pozwalają zliczyć wejścia z rozszerzenia. Kliknięcie odnośnika otwiera stronę serwisu, a dalej obowiązuje polityka prywatności serwisu (https://przyraszei.pl/polityka-prywatnosci/).
+Strona ustawień rozszerzenia zawiera jeden odnośnik do strony kliniki z parametrami UTM (np. `utm_source=przerwa-20-20-20`), które pozwalają zliczyć wejścia z rozszerzenia. Po jego otwarciu obowiązuje polityka prywatności serwisu kliniki.
 
 ## Zmiany
 

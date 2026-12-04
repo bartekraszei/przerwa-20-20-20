@@ -54,14 +54,9 @@ async function pickExercises(count) {
   return list;
 }
 
-// Tekst linku = sam adres URL (bez UTM); UTM tylko w href
-function link(url, content) {
-  return el('a', { href: utm(url, content), target: '_blank', rel: 'noopener', textContent: url });
-}
-
 function renderSource() {
-  // tylko domena główna kliniki – bez linków do podstron poradni
-  $('source').append(t(TYPE === 'eye' ? 'sourceEye' : 'sourceMove'), t('sourceBy'), link(LINKS.clinic, `break-${TYPE}`));
+  // bez linków – adres kliniki jest tylko w ustawieniach (sekcja „Źródła”)
+  $('source').append(t(TYPE === 'eye' ? 'sourceEye' : 'sourceMove'), t('sourceBy'));
 }
 
 async function main() {

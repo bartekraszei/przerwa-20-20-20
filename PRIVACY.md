@@ -24,11 +24,11 @@ The extension has no host permissions and cannot read the content of web pages o
 
 ## Links
 
-The extension contains links to https://przyraszei.pl/ with UTM parameters (`utm_source=przerwa-20-20-20`) so the clinic can count visits coming from the extension. Once you open one of those pages, the website's own privacy policy (https://przyraszei.pl/polityka-prywatnosci/) applies.
+The settings page of the extension contains one link to the clinic's website, with UTM parameters (`utm_source=przerwa-20-20-20`) so the clinic can count visits coming from the extension. Once you open it, the website's own privacy policy applies.
 
 ## Contact
 
-Centrum Medyczne Przy Raszei, ul. Michała Barzyńskiego 6, 60-866 Poznań, Poland. Email: rejestracja@przyraszei.pl · All clinic profiles: https://melioo.com/przy-raszei
+Centrum Medyczne Przy Raszei, ul. Michała Barzyńskiego 6, 60-866 Poznań, Poland. Email: rejestracja@przyraszei.pl
 
 ---
 

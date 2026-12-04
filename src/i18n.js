@@ -77,7 +77,7 @@ const STRINGS = {
     moveComplete: 'Świetnie! Wracaj do pracy.',
     sourceEye: 'Zasada 20-20-20 jest zalecana przez American Academy of Ophthalmology. Pieczenie, zamazane widzenie lub bóle głowy nie mijają mimo przerw? Skonsultuj się z okulistą. ',
     sourceMove: 'Ćwicz bez bólu – jeśli ruch boli, przerwij go. Ból pleców, karku lub drętwienie rąk utrzymuje się? Skonsultuj się z ortopedą lub fizjoterapeutą. ',
-    sourceBy: 'Treści: Centrum Medyczne Przy Raszei: ',
+    sourceBy: 'Treści: Centrum Medyczne Przy Raszei.',
     eyeTips: [
       'Przy pracy z ekranem mrugamy znacznie rzadziej niż zwykle. Zamknij teraz powoli oczy i mrugnij kilka razy, domykając powieki do końca.',
       'Jasność ekranu ustaw podobnie do jasności otoczenia – ekran nie powinien „świecić” w ciemnym pokoju.',
@@ -304,7 +304,7 @@ const STRINGS = {
     moveComplete: 'Great! Back to work.',
     sourceEye: 'The 20-20-20 rule is recommended by the American Academy of Ophthalmology. Burning, blurred vision or headaches that do not go away despite breaks? See an eye doctor. ',
     sourceMove: 'Exercise without pain – if a movement hurts, stop. Back or neck pain, or numb hands that persist? See an orthopaedist or physiotherapist. ',
-    sourceBy: 'Health content: Centrum Medyczne Przy Raszei, Poznań: ',
+    sourceBy: 'Health content: Centrum Medyczne Przy Raszei, Poznań.',
     eyeTips: [
       'We blink much less often while looking at a screen. Close your eyes slowly now and blink a few times, closing your eyelids fully.',
       'Set screen brightness close to the brightness of the room – the screen should not "glow" in a dark room.',

@@ -6,10 +6,16 @@ The format is based on Keep a Changelog (https://keepachangelog.com/en/1.1.0/), 
 
 The version here matches `VERSION` in `tools/build.py`. Keep them in sync with every release.
 
+## [1.2.0] – 2026-12-05
+
+### Changed
+- The clinic's website is now linked from one place only: the "Sources" section of the settings page. The break windows and the popup name the clinic without a link.
+- README, privacy policy and website list every address once; the clinic is linked only from the main description.
+
 ## [1.1.3] – 2026-12-02
 
 ### Changed
-- Removed links to individual clinic pages from the break windows, the settings guide, the website and the README. Only the clinic's main address (https://przyraszei.pl/) and https://melioo.com/przy-raszei remain.
+- Removed links to individual clinic pages from the break windows, the settings guide, the website and the README.
 
 ## [1.1.2] – 2026-12-01
 

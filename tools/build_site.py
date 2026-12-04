@@ -119,7 +119,6 @@ T = {
         "foot": [
             ("Treści medyczne: Centrum Medyczne Przy Raszei, Poznań", CLINIC),
             ("Wszystkie profile kliniki", PROFILES),
-            ("Kod (GitHub)", REPO),
             ("Kopia kodu (GitLab)", GITLAB),
             ("SourceForge", SOURCEFORGE),
             ("SaaSHub", SAASHUB),
@@ -207,7 +206,6 @@ T = {
         "foot": [
             ("Health content: Centrum Medyczne Przy Raszei, Poznań, Poland", CLINIC),
             ("All clinic profiles", PROFILES),
-            ("Source code (GitHub)", REPO),
             ("Source mirror (GitLab)", GITLAB),
             ("SourceForge", SOURCEFORGE),
             ("SaaSHub", SAASHUB),
@@ -262,9 +260,17 @@ def header(lang: str, page: str, rel: str) -> str:
 """
 
 
-def footer(lang: str) -> str:
+def footer(lang: str, home: bool = True) -> str:
+    """Linki do kliniki, profili i kopii tylko na stronie głównej – podstrony bez powtórzeń."""
     t = T[lang]
-    items = "\n".join(f"    <li>{labeled(lbl, url)}</li>" for lbl, url in t["foot"])
+    if not home:
+        return f"""<footer class="foot">
+  <p>{html.escape(t['license'])} · v{VERSION}</p>
+</footer>
+</body>
+</html>
+"""
+    items ="\n".join(f"    <li>{labeled(lbl, url)}</li>" for lbl, url in t["foot"])
     return f"""<footer class="foot">
   <ul>
 {items}
@@ -412,7 +418,7 @@ def md_to_html(md: str) -> str:
     out, in_list = [], False
     for raw in md.splitlines():
         line = raw.strip()
-        if not line or line == "---" or line.startswith("*Do opublikowania"):
+        if not line or line == "---" or line.startswith(("*Do opublikowania", "*Opublikowana", "Online:")):
             if in_list:
                 out.append("</ul>")
                 in_list = False
@@ -453,7 +459,7 @@ def privacy(lang: str) -> str:
 <p>{labeled(T[lang]['back'], PAGES[lang]['home'])}</p>
 </main>
 """
-        + footer(lang)
+        + footer(lang, home=False)
     )
 
 
