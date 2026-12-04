@@ -14,7 +14,7 @@ Runs 100% locally: no network requests, no accounts, no analytics, no remote cod
 
 ## Links
 
-- Website: https://bartekraszei.github.io/przerwa-20-20-20/en/ (Polish: https://bartekraszei.github.io/przerwa-20-20-20/)
+- Website (English; the Polish version is the repository homepage link): https://bartekraszei.github.io/przerwa-20-20-20/en/
 - Privacy policy: https://bartekraszei.github.io/przerwa-20-20-20/privacy/
 - Downloads: https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
 - Mirrors and listings: https://gitlab.com/bartekraszei/przerwa-20-20-20 · https://sourceforge.net/projects/przerwa-20-20-20/ · https://www.saashub.com/20-20-20-break
