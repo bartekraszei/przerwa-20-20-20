@@ -204,8 +204,6 @@ T = {
             "WHO guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age (2019)",
         ],
         "foot": [
-            ("Health content: Centrum Medyczne Przy Raszei, Poznań, Poland", CLINIC),
-            ("All clinic profiles", PROFILES),
             ("Source mirror (GitLab)", GITLAB),
             ("SourceForge", SOURCEFORGE),
             ("SaaSHub", SAASHUB),

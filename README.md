@@ -2,9 +2,9 @@
 
 A browser extension (Manifest V3) that reminds you to rest your eyes and move while working at a computer. One codebase runs on **Chrome, Edge, Opera, Brave, Vivaldi and Firefox**. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
 
-Health content: **Centrum Medyczne Przy Raszei**, Poznań, Poland – https://przyraszei.pl/ · all clinic profiles: https://melioo.com/przy-raszei
+Health content: **Centrum Medyczne Przy Raszei**, Poznań, Poland (the clinic's website is the homepage link of this repository).
 
-Runs 100% locally: no network requests, no accounts, no analytics, no remote code. Current version: **1.2.0**.
+Runs 100% locally: no network requests, no accounts, no analytics, no remote code. Current version: **1.2.1**.
 
 <p>
   <img src="docs/screenshots/eye-break.png" alt="Eye break window with a 20-second countdown" width="260">
@@ -14,7 +14,7 @@ Runs 100% locally: no network requests, no accounts, no analytics, no remote cod
 
 ## Links
 
-- Website (English; the Polish version is the repository homepage link): https://bartekraszei.github.io/przerwa-20-20-20/en/
+- Website: https://bartekraszei.github.io/przerwa-20-20-20/ (English: https://bartekraszei.github.io/przerwa-20-20-20/en/)
 - Privacy policy: https://bartekraszei.github.io/przerwa-20-20-20/privacy/
 - Downloads: https://github.com/bartekraszei/przerwa-20-20-20/releases/latest
 - Mirrors and listings: https://gitlab.com/bartekraszei/przerwa-20-20-20 · https://sourceforge.net/projects/przerwa-20-20-20/ · https://www.saashub.com/20-20-20-break

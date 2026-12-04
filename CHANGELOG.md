@@ -6,6 +6,11 @@ The format is based on Keep a Changelog (https://keepachangelog.com/en/1.1.0/), 
 
 The version here matches `VERSION` in `tools/build.py`. Keep them in sync with every release.
 
+## [1.2.1] – 2026-12-05
+
+### Changed
+- README and the English website no longer link the clinic's website; it is linked once per platform, from the project's main page only.
+
 ## [1.2.0] – 2026-12-05
 
 ### Changed
