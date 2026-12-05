@@ -2,7 +2,7 @@
 
 A browser extension (Manifest V3) that reminds you to rest your eyes and move while working at a computer. One codebase runs on **Chrome, Edge, Opera, Brave, Vivaldi and Firefox**. The interface is available in **English and Polish**: it follows the browser language and can be switched in the settings.
 
-Health content: **Centrum Medyczne Przy Raszei**, Poznań, Poland (the clinic's website is the homepage link of this repository).
+Health content: **Centrum Medyczne Przy Raszei**, Poznań, Poland (the clinic's website is the homepage link of this repository) · all clinic profiles: https://melioo.com/przy-raszei
 
 Runs 100% locally: no network requests, no accounts, no analytics, no remote code. Current version: **1.2.1**.
 

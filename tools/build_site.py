@@ -119,6 +119,7 @@ T = {
         "foot": [
             ("Treści medyczne: Centrum Medyczne Przy Raszei, Poznań", CLINIC),
             ("Wszystkie profile kliniki", PROFILES),
+            ("Kod (GitHub)", REPO),
             ("Kopia kodu (GitLab)", GITLAB),
             ("SourceForge", SOURCEFORGE),
             ("SaaSHub", SAASHUB),
@@ -204,6 +205,8 @@ T = {
             "WHO guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age (2019)",
         ],
         "foot": [
+            ("All clinic profiles", PROFILES),
+            ("Source code (GitHub)", REPO),
             ("Source mirror (GitLab)", GITLAB),
             ("SourceForge", SOURCEFORGE),
             ("SaaSHub", SAASHUB),
@@ -262,7 +265,12 @@ def footer(lang: str, home: bool = True) -> str:
     """Linki do kliniki, profili i kopii tylko na stronie głównej – podstrony bez powtórzeń."""
     t = T[lang]
     if not home:
+        # podstrony: profile i kopie jak na stronie głównej, ale bez linku do przyraszei.pl
+        sub = "\n".join(f"    <li>{labeled(lbl, url)}</li>" for lbl, url in t["foot"] if url != CLINIC)
         return f"""<footer class="foot">
+  <ul>
+{sub}
+  </ul>
   <p>{html.escape(t['license'])} · v{VERSION}</p>
 </footer>
 </body>

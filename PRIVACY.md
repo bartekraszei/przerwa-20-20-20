@@ -28,7 +28,7 @@ The settings page of the extension contains one link to the clinic's website, wi
 
 ## Contact
 
-Centrum Medyczne Przy Raszei, ul. Michała Barzyńskiego 6, 60-866 Poznań, Poland. Email: rejestracja@przyraszei.pl
+Centrum Medyczne Przy Raszei, ul. Michała Barzyńskiego 6, 60-866 Poznań, Poland. Email: rejestracja@przyraszei.pl · All clinic profiles: https://melioo.com/przy-raszei
 
 ---
 
